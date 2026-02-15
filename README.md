@@ -3,6 +3,7 @@
 [![Deploy Pipeline (main)](https://github.com/Lollotech/gummy-query-builder/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/Lollotech/gummy-query-builder/actions/workflows/deploy.yml)
 [![License](https://img.shields.io/github/license/Lollotech/gummy-query-builder)](./LICENSE)
 [![Open Issues](https://img.shields.io/github/issues/Lollotech/gummy-query-builder)](https://github.com/Lollotech/gummy-query-builder/issues)
+[![Open PRs](https://img.shields.io/github/issues-pr/Lollotech/gummy-query-builder)](https://github.com/Lollotech/gummy-query-builder/pulls)
 [![Last Commit](https://img.shields.io/github/last-commit/Lollotech/gummy-query-builder/main)](https://github.com/Lollotech/gummy-query-builder/commits/main)
 [![Top Language](https://img.shields.io/github/languages/top/Lollotech/gummy-query-builder)](https://github.com/Lollotech/gummy-query-builder)
 
