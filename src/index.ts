@@ -5,6 +5,8 @@ export { createRepository } from "./repository/create-repository.js";
 export { ValidationManager } from "./validation/manager.js";
 export type { GummyConfig, EntityMetadata, EntityOptions, ColumnOptions } from "./entity/types.js";
 export type { DbAdapter, QueryResult } from "./db/adapter.js";
+export { PostgresAdapter } from "./db/postgres-adapter.js";
+export { MssqlAdapter } from "./db/mssql-adapter.js";
 export type { Filter, QueryOptions, DialectBuilder } from "./query/types.js";
 export { PostgresBuilder } from "./query/dialects/postgres-builder.js";
 export { MssqlBuilder } from "./query/dialects/mssql-builder.js";

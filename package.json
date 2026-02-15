@@ -14,10 +14,20 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.json",
     "generate-schemas": "npm run build && node dist/src/cli.js generate-schemas",
-    "test": "npm run build && node --test dist/test/*.test.js"
+    "test:unit": "npm run build && node --test dist/test/cli-generate-schemas.test.js dist/test/query-builders.test.js dist/test/repository-mssql-methods.test.js dist/test/repository-postgres-methods.test.js dist/test/repository-validation.test.js",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "test:integration:pg": "npm run build && node --test dist/test/integration-postgres.test.js",
+    "test:integration:mssql": "npm run build && node --test dist/test/integration-mssql.test.js"
+  },
+  "dependencies": {
+    "mssql": "^11.0.1",
+    "pg": "^8.18.0"
   },
   "devDependencies": {
+    "@types/mssql": "^9.1.8",
     "@types/node": "^22.10.2",
+    "@types/pg": "^8.16.0",
+    "testcontainers": "^11.11.0",
     "typescript": "^5.7.3"
   }
 }
