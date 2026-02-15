@@ -20,7 +20,7 @@ class Dog extends BaseEntity {
 }
 
 test("generateSchemas writes to <root>/db/schemas by default", async () => {
-  const root = await mkdtemp(join(tmpdir(), "dem-cli-default-"));
+  const root = await mkdtemp(join(tmpdir(), "gummy-cli-default-"));
   const result = await generateSchemas(root, { clean: false, format: "pretty" });
 
   assert.equal(result.outDir, join(root, "db", "schemas"));
@@ -33,18 +33,18 @@ test("generateSchemas writes to <root>/db/schemas by default", async () => {
 });
 
 test("generateSchemas supports relative and absolute out paths", async () => {
-  const root = await mkdtemp(join(tmpdir(), "dem-cli-out-"));
+  const root = await mkdtemp(join(tmpdir(), "gummy-cli-out-"));
 
   const relative = await generateSchemas(root, { out: "custom/schemas", clean: false, format: "compact" });
   assert.equal(relative.outDir, join(root, "custom", "schemas"));
 
-  const absoluteDir = await mkdtemp(join(tmpdir(), "dem-cli-abs-"));
+  const absoluteDir = await mkdtemp(join(tmpdir(), "gummy-cli-abs-"));
   const absolute = await generateSchemas(root, { out: absoluteDir, clean: false, format: "pretty" });
   assert.equal(absolute.outDir, absoluteDir);
 });
 
 test("generateSchemas supports --clean behavior", async () => {
-  const root = await mkdtemp(join(tmpdir(), "dem-cli-clean-"));
+  const root = await mkdtemp(join(tmpdir(), "gummy-cli-clean-"));
   const outDir = join(root, "db", "schemas");
   await generateSchemas(root, { clean: false, format: "pretty" });
   await writeFile(join(outDir, "stale.tmp"), "stale", "utf8");
@@ -61,7 +61,7 @@ test("generateSchemas fails for invalid schema structure", async () => {
     id!: string;
   }
 
-  const root = await mkdtemp(join(tmpdir(), "dem-cli-invalid-"));
+  const root = await mkdtemp(join(tmpdir(), "gummy-cli-invalid-"));
 
   await assert.rejects(
     generateSchemas(root, { clean: false, format: "pretty" }),
@@ -76,7 +76,7 @@ test("generateSchemas fails if output path is an existing file", async () => {
     id!: string;
   }
 
-  const root = await mkdtemp(join(tmpdir(), "dem-cli-path-file-"));
+  const root = await mkdtemp(join(tmpdir(), "gummy-cli-path-file-"));
   const outFile = join(root, "already-a-file");
   await writeFile(outFile, "content", "utf8");
 

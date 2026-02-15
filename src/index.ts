@@ -3,7 +3,7 @@ export { Entity, Column, PrimaryKey } from "./entity/decorators.js";
 export { buildSchema } from "./schema/build-schema.js";
 export { createRepository } from "./repository/create-repository.js";
 export { ValidationManager } from "./validation/manager.js";
-export type { DemConfig, EntityMetadata, EntityOptions, ColumnOptions } from "./entity/types.js";
+export type { GummyConfig, EntityMetadata, EntityOptions, ColumnOptions } from "./entity/types.js";
 export type { DbAdapter, QueryResult } from "./db/adapter.js";
 export type { Filter, QueryOptions, DialectBuilder } from "./query/types.js";
 export { PostgresBuilder } from "./query/dialects/postgres-builder.js";

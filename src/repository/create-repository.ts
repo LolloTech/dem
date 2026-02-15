@@ -1,5 +1,5 @@
 import { getEntityMetadata } from "../entity/registry.js";
-import type { DemConfig } from "../entity/types.js";
+import type { GummyConfig } from "../entity/types.js";
 import type { DbAdapter } from "../db/adapter.js";
 import type { DialectBuilder, Filter, QueryOptions } from "../query/types.js";
 import { ValidationManager } from "../validation/manager.js";
@@ -7,7 +7,7 @@ import { ValidationManager } from "../validation/manager.js";
 interface RepositoryContext {
   adapter: DbAdapter;
   builder: DialectBuilder;
-  config?: DemConfig;
+  config?: GummyConfig;
 }
 
 export function createRepository<T extends object>(entity: new () => T, context: RepositoryContext) {

@@ -1,12 +1,12 @@
 {
-  "name": "dem",
+  "name": "gummy",
   "version": "0.1.0",
   "description": "Decorator-first data entity manager with schema generation",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "dem": "dist/cli.js"
+    "gummy": "dist/cli.js"
   },
   "files": [
     "dist"

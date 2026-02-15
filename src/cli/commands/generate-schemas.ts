@@ -19,7 +19,7 @@ export async function generateSchemas(projectRoot: string, args: GenerateSchemas
 
   const entities = config?.entities ?? listEntityMetadata().map((meta) => meta.target);
   if (!entities || entities.length === 0) {
-    throw new Error("No entities found. Export entities in dem.config.* or register them before running the CLI");
+    throw new Error("No entities found. Export entities in gummy.config.* or register them before running the CLI");
   }
 
   const outDir = resolveOutDir(projectRoot, args.out);

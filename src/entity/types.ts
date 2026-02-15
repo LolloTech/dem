@@ -40,6 +40,6 @@ export interface EntityMetadata {
   columns: Record<string, ColumnMetadata>;
 }
 
-export interface DemConfig {
+export interface GummyConfig {
   validationMode?: "none" | "startup" | "runtime";
 }

@@ -1,4 +1,4 @@
-import type { DemConfig, JsonSchemaLike } from "../entity/types.js";
+import type { GummyConfig, JsonSchemaLike } from "../entity/types.js";
 import { buildSchema } from "../schema/build-schema.js";
 import { validateGeneratedSchema } from "./schema-check.js";
 
@@ -8,7 +8,7 @@ export class ValidationManager {
   private readonly mode: ValidationMode;
   private readonly schemaCache = new Map<Function, JsonSchemaLike>();
 
-  constructor(config?: DemConfig) {
+  constructor(config?: GummyConfig) {
     this.mode = config?.validationMode ?? "startup";
   }
 

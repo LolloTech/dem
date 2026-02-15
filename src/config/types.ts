@@ -1,4 +1,4 @@
-export interface DemProjectConfig {
+export interface GummyProjectConfig {
   entities?: Function[];
   register?: () => void | Promise<void>;
 }
