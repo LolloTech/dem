@@ -5,6 +5,7 @@ import { BaseEntity, Column, Entity, PrimaryKey } from "../src/index.js";
 import { getEntityMetadata } from "../src/entity/registry.js";
 import { PostgresBuilder } from "../src/query/dialects/postgres-builder.js";
 import { MssqlBuilder } from "../src/query/dialects/mssql-builder.js";
+import { SqliteBuilder } from "../src/query/dialects/sqlite-builder.js";
 
 @Entity({ table: "dogs" })
 class Dog extends BaseEntity {
@@ -54,4 +55,26 @@ test("placeholder style differs between postgres and mssql", () => {
   assert.match(pgUpdate.sql, /\$2/);
   assert.match(msUpdate.sql, /@p1/);
   assert.match(msUpdate.sql, /@p2/);
+});
+
+test("sqlite builds JSON path query with json_extract syntax", () => {
+  const meta = getEntityMetadata(Dog);
+  const builder = new SqliteBuilder();
+
+  const built = builder.buildSelect(meta, {
+    profile: { jsonPathEq: ["$.chipId", "abc"] },
+  });
+
+  assert.match(built.sql, /json_extract\("profile_json", '\$\.chipId'\) = \?/);
+  assert.deepEqual(built.params, ["abc"]);
+});
+
+test("placeholder style includes sqlite positional placeholders", () => {
+  const meta = getEntityMetadata(Dog);
+  const sqlite = new SqliteBuilder();
+
+  const sqliteUpdate = sqlite.buildUpdate(meta, { name: "Rex" }, { id: { eq: "1" } });
+
+  assert.equal((sqliteUpdate.sql.match(/\?/g) ?? []).length, 2);
+  assert.deepEqual(sqliteUpdate.params, ["Rex", "1"]);
 });

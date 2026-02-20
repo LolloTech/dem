@@ -7,9 +7,11 @@ export type { GummyConfig, EntityMetadata, EntityOptions, ColumnOptions } from "
 export type { DbAdapter, QueryResult } from "./db/adapter.js";
 export { PostgresAdapter } from "./db/postgres-adapter.js";
 export { MssqlAdapter } from "./db/mssql-adapter.js";
+export { SqliteAdapter } from "./db/sqlite-adapter.js";
 export type { Filter, QueryOptions, DialectBuilder } from "./query/types.js";
 export { PostgresBuilder } from "./query/dialects/postgres-builder.js";
 export { MssqlBuilder } from "./query/dialects/mssql-builder.js";
 export { MysqlBuilder } from "./query/dialects/mysql-builder.js";
+export { SqliteBuilder } from "./query/dialects/sqlite-builder.js";
 export type { RelationDefinition, RelationKind, RelationshipPlanner, RelationQueryHint } from "./future/relationships.js";
 export type { VirtualEntityCompiler, VirtualEntityDefinition, VirtualField, VirtualSource } from "./future/virtual-entities.js";

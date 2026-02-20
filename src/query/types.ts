@@ -33,7 +33,7 @@ export interface BuiltQuery {
 }
 
 export interface DialectBuilder {
-  readonly dialect: "postgres" | "mssql" | "mysql";
+  readonly dialect: "postgres" | "mssql" | "mysql" | "sqlite";
   buildSelect(meta: EntityMetadata, filter?: Filter, options?: QueryOptions): BuiltQuery;
   buildInsert(meta: EntityMetadata, data: Record<string, unknown>): BuiltQuery;
   buildUpdate(meta: EntityMetadata, data: Record<string, unknown>, filter: Filter): BuiltQuery;

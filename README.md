@@ -11,16 +11,17 @@ Gummy is a decorator-first data entity manager and query builder with:
 
 - JSON Schema generation from entities
 - Repository-style CRUD methods
-- PostgreSQL and MSSQL query builders
+- PostgreSQL, MSSQL, and SQLite query builders
 - Unit tests + Testcontainers integration tests
 
 ## CI Pipeline
 
-The `main` branch workflow runs 3 stages in sequence:
+The `main` branch workflow runs 4 stages in sequence:
 
 1. Unit tests
 2. PostgreSQL integration tests
 3. MSSQL integration tests
+4. SQLite integration tests
 
 Workflow file: `.github/workflows/deploy.yml`
 
@@ -50,6 +51,12 @@ Run MSSQL integration tests:
 npm run test:integration:mssql
 ```
 
+Run SQLite integration tests:
+
+```bash
+npm run test:integration:sqlite
+```
+
 Run all tests:
 
 ```bash
@@ -64,5 +71,6 @@ npm run generate-schemas
 
 ## Notes
 
-- Integration tests require Docker runtime.
+- PostgreSQL and MSSQL integration tests require Docker runtime.
+- SQLite integration tests run in-memory (`:memory:`), no container required.
 - If this repo is forked or renamed, update badge URLs from `Lollotech/gummy-query-builder` to your `<owner>/<repo>`.
